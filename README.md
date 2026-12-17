@@ -24,6 +24,7 @@ The validation sample is drawn from the CORDIS Horizon 2020 project distribution
 
 | Doc | What it covers |
 | --- | --- |
+| [docs/distributed-it-scraping.md](docs/distributed-it-scraping.md) | Distributed IT cohort: three workers and validated merge |
 | [docs/setup.md](docs/setup.md) | Commands to build the dataset, and the directory layout |
 | [docs/sources.md](docs/sources.md) | Where each source is read from, and what it supplies |
 | [docs/processing.md](docs/processing.md) | Pull order, how rows are linked, and how labels are assigned |
