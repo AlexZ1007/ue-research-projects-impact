@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 
 from eu_impact.config import CONFIG_PATH, INTERIM, PERSON, RAW, load_config
-from eu_impact.cohort import FILTER_VERSION, WORKERS, it_project_ids, partition, sha256_file
+from eu_impact.cohort import FILTER_VERSION, WORKERS, it_project_ids, partition, sha256_file, sha256_zip_member
 from eu_impact.http import CachedClient
 from eu_impact.ids import normalize_doi, normalize_grant_id
 
@@ -77,8 +77,14 @@ def main() -> None:
             "workers": WORKERS,
             "cohort_ids": cohort_ids,
             "assigned_ids": assigned,
-            "snapshot": {path.name: sha256_file(path) for path in
-                         (projects_zip, publications_zip, reports_zip, CONFIG_PATH)},
+            "snapshot": {
+                "project.csv": sha256_zip_member(projects_zip, "project.csv"),
+                "organization.csv": sha256_zip_member(projects_zip, "organization.csv"),
+                "euroSciVoc.csv": sha256_zip_member(projects_zip, "euroSciVoc.csv"),
+                "projectPublications.csv": sha256_zip_member(publications_zip, "projectPublications.csv"),
+                "reportSummaries.csv": sha256_zip_member(reports_zip, "reportSummaries.csv"),
+                CONFIG_PATH.name: sha256_file(CONFIG_PATH),
+            },
         }
         log.info("IT cohort: %s projects; worker %s/%s: %s",
                  len(cohort_ids), PERSON, WORKERS, len(sample))
