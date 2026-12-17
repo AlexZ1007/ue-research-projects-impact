@@ -10,9 +10,13 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
-RAW = DATA / "raw"
-INTERIM = DATA / "interim"
-PROCESSED = DATA / "processed"
+PERSON = os.environ.get("EU_IMPACT_PERSON", "")
+if PERSON and PERSON not in {"1", "2", "3"}:
+    raise ValueError("EU_IMPACT_PERSON must be 1, 2 or 3")
+RUN_DATA = DATA / "runs" / f"worker-{PERSON}" if PERSON else DATA
+RAW = RUN_DATA / "raw"
+INTERIM = RUN_DATA / "interim"
+PROCESSED = RUN_DATA / "processed"
 CONFIG_PATH = ROOT / "config" / "pilot.yaml"
 
 load_dotenv(ROOT / ".env")

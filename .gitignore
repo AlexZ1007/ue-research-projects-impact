@@ -8,3 +8,6 @@ __pycache__/
 # Caches from the pulls. The processed tables are tracked.
 data/raw/
 data/interim/
+
+# Distributed cohort runs and merged outputs
+data/runs/
