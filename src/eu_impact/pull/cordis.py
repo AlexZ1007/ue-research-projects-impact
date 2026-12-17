@@ -4,13 +4,15 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 import logging
 import zipfile
 from pathlib import Path
 
 import pandas as pd
 
-from eu_impact.config import INTERIM, RAW, load_config
+from eu_impact.config import CONFIG_PATH, INTERIM, PERSON, RAW, load_config
+from eu_impact.cohort import FILTER_VERSION, WORKERS, it_project_ids, partition, sha256_file
 from eu_impact.http import CachedClient
 from eu_impact.ids import normalize_doi, normalize_grant_id
 
@@ -60,16 +62,34 @@ def main() -> None:
         & (projects["end_date"].dt.year >= config["end_year_min"])
         & (projects["end_date"].dt.year <= config["end_year_max"])
     ].sort_values("project_id")
-    sample_size = int(config["sample_size"])
-    if len(eligible) < sample_size:
-        raise SystemExit(f"Only {len(eligible)} projects match the cohort filters, need {sample_size}.")
-    sample = (
-        eligible.sample(n=sample_size, random_state=int(config["seed"]))
-        .sort_values("project_id")
-        .reset_index(drop=True)
-    )
+    if PERSON:
+        eligible = eligible[eligible["project_id"].isin(it_project_ids(vocabulary))]
+        if eligible["project_id"].duplicated().any():
+            raise SystemExit("Duplicate eligible CORDIS grant IDs; resolve before partitioning.")
+        cohort_ids = sorted(eligible["project_id"].tolist())
+        if len(cohort_ids) < WORKERS:
+            raise SystemExit("Too few IT projects; check the taxonomy filter.")
+        assigned = partition(cohort_ids, int(PERSON))
+        sample = eligible[eligible["project_id"].isin(assigned)].reset_index(drop=True)
+        manifest = {
+            "filter_version": FILTER_VERSION,
+            "person": int(PERSON),
+            "workers": WORKERS,
+            "cohort_ids": cohort_ids,
+            "assigned_ids": assigned,
+            "snapshot": {path.name: sha256_file(path) for path in
+                         (projects_zip, publications_zip, reports_zip, CONFIG_PATH)},
+        }
+        log.info("IT cohort: %s projects; worker %s/%s: %s",
+                 len(cohort_ids), PERSON, WORKERS, len(sample))
+    else:
+        sample_size = int(config["sample_size"])
+        if len(eligible) < sample_size:
+            raise SystemExit(f"Only {len(eligible)} projects match the cohort filters, need {sample_size}.")
+        sample = (eligible.sample(n=sample_size, random_state=int(config["seed"]))
+                  .sort_values("project_id").reset_index(drop=True))
+        log.info("pilot sample of %s from %s closed projects", len(sample), len(eligible))
     ids = set(sample["project_id"])
-    log.info("sample of %s from %s closed projects ending %s-%s", sample_size, len(eligible), config["end_year_min"], config["end_year_max"])
 
     project_rows = pd.DataFrame(
         {
@@ -97,6 +117,8 @@ def main() -> None:
     _write(project_rows, INTERIM / "cordis_projects.parquet")
     _write(org_rows, INTERIM / "cordis_organisations.parquet")
     _write(publication_rows, INTERIM / "cordis_publications.parquet")
+    if PERSON:
+        (INTERIM / "cohort_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     log.info("pilot ids: %s", ", ".join(sample["project_id"].tolist()))
 
 
