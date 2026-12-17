@@ -20,17 +20,13 @@ OPENALEX_API_KEY=your-own-key
 
 Each person should use their own authorized OpenAlex key and check their quota. Do not share or commit keys. No database or other API keys are needed by the current code.
 
-## Prepare a common snapshot
+## Independent downloads — no shared raw data
 
-One person runs:
+All three workers can start at the same time. Each downloads the CORDIS bulk ZIPs independently from the configured URLs into its own local `data/runs/worker-N/raw/cordis/` and fetches API data for its own grant IDs. No worker waits for another worker and no raw data is exchanged. The distributed cache is separate from the pilot cache and is reused on retry.
 
-```bash
-uv run python -m eu_impact.distributed run --person 1 --prepare-only
-```
+Use the same code revision and `config/pilot.yaml` on all computers. Start during the same source release; the merge compares SHA-256 hashes of the CSV contents (not ZIP packaging) and configuration to reject mismatched snapshots. If a source actually changes during the run, do not mix the results: rerun the affected worker(s) against a common release. The optional `--prepare-only` command just counts the cohort locally; it is not required.
 
-Check the logged cohort count and inspect the manifest at `data/runs/worker-1/interim/cohort_manifest.json`. The filter matches IT-related EuroSciVoc paths or titles (including computer science, information technology, software, AI, security, networks, data science and robotics). It is a transparent heuristic, not a validated exhaustive taxonomy; review the resulting cohort against your expected scope.
-
-Share all three ZIPs in `data/raw/cordis/` with the other workers before they run. Each must use the exact same ZIPs and config; replace stale locally cached CORDIS ZIPs with those shared files. The merge verifies SHA-256 checksums. The ID list is sorted and assigned round-robin: each grant belongs to exactly one worker. For 1,600 grants that is 534, 533 and 533.
+The filter matches IT-related EuroSciVoc paths or titles (including computer science, information technology, software, AI, security, networks, data science and robotics). This is a transparent heuristic, not a validated exhaustive taxonomy. The sorted grant IDs are assigned round-robin: for 1,600 grants that is 534, 533 and 533.
 
 ## Run overnight
 
@@ -51,12 +47,12 @@ Keep each process running and the computer awake. Run one worker per computer. E
 
 ## Merge completed results
 
-Each worker sends their entire `data/runs/worker-N/processed/` folder (four Parquet tables, CORDIS coverage baseline, coverage note and manifest). The manifest is emitted only after all steps finish. Put the folders on one machine as, for example, `incoming/worker-1`, `incoming/worker-2` and `incoming/worker-3`.
+Each worker sends their entire `data/runs/worker-N/processed/` folder (only four final Parquet tables, coverage note and manifest). The manifest is emitted only after all steps finish. Put the folders on one machine as, for example, `incoming/worker-1`, `incoming/worker-2` and `incoming/worker-3`.
 
 ```bash
 uv run python -m eu_impact.distributed merge incoming/worker-1 incoming/worker-2 incoming/worker-3
 ```
 
-The merge rejects missing/duplicate workers, mismatched snapshots/configuration, incorrect grant partitions, incomplete project or metric tables, foreign project IDs and file checksum failures. It combines the four tables by rows, preserving project IDs and per-project metrics. The final dataset is in `data/runs/merged/` (four Parquet files, final coverage note and manifest). To rerun choose a new destination with `--output`.
+The merge rejects missing/duplicate workers, mismatched snapshots/configuration, incorrect grant partitions, incomplete project or metric tables, foreign project IDs and file checksum failures. It combines the four tables by rows, preserving project IDs and per-project metrics. Final coverage is reconstructed from the merged output source provenance; no raw or interim files are needed. The final dataset is in `data/runs/merged/` (four Parquet files, final coverage note and manifest). To rerun choose a new destination with `--output`.
 
 The dataset is not a list of currently open funding calls; it is the historical funded research cohort. Source coverage gaps, including the missing CORDIS results summary, are unchanged.
