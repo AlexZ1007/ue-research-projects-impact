@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import zipfile
 from pathlib import Path
 
 import pandas as pd
@@ -44,4 +45,10 @@ def partition(ids: list[str], person: int) -> list[str]:
 
 def sha256_file(path: Path) -> str:
     with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def sha256_zip_member(path: Path, member: str) -> str:
+    """Hash the input CSV bytes, ignoring ZIP packaging differences."""
+    with zipfile.ZipFile(path) as archive, archive.open(member) as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
