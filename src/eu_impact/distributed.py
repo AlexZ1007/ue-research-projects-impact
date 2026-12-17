@@ -5,7 +5,6 @@ import argparse
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -15,8 +14,7 @@ from eu_impact.cohort import FILTER_VERSION, WORKERS, partition, sha256_file
 ROOT = Path(__file__).resolve().parents[2]
 RUNS = ROOT / "data" / "runs"
 TABLES = ("projects", "organisations", "outputs", "project_metrics")
-SUPPORT = "cordis_publications.parquet"
-FILES = tuple(f"{name}.parquet" for name in TABLES) + (SUPPORT,)
+FILES = tuple(f"{name}.parquet" for name in TABLES)
 STEPS = ("pull.cordis", "pull.openaire", "pull.zenodo", "pull.openalex",
          "pull.citations", "build.tables", "build.coverage")
 
@@ -33,7 +31,6 @@ def run(person: int, prepare_only: bool = False) -> None:
     if prepare_only:
         print(f"Cohort manifest: {base / 'interim' / 'cohort_manifest.json'}")
         return
-    shutil.copyfile(base / "interim" / SUPPORT, processed / SUPPORT)
     manifest = json.loads((base / "interim" / "cohort_manifest.json").read_text())
     manifest["files"] = {name: sha256_file(processed / name) for name in FILES}
     marker.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
@@ -55,6 +52,12 @@ def validate_manifests(manifests: list[dict]) -> dict[int, dict]:
         if m["assigned_ids"] != partition(ids, person):
             raise ValueError(f"Worker {person} assigned IDs do not match its partition.")
     return by_person
+
+
+def cordis_baseline(outputs):
+    """Recover CORDIS DOI pairs from the merged source provenance."""
+    mask = outputs["sources"].fillna("").map(lambda value: "cordis" in value.split("|"))
+    return outputs.loc[mask, ["project_id", "doi"]]
 
 
 def merge(folders: list[Path], destination: Path) -> None:
@@ -93,7 +96,8 @@ def merge(folders: list[Path], destination: Path) -> None:
         for name in TABLES:
             merged[f"{name}.parquet"].to_parquet(staging / f"{name}.parquet", index=False)
         (staging / "coverage.md").write_text(
-            render(merged["projects.parquet"], merged["outputs.parquet"], merged[SUPPORT])
+            render(merged["projects.parquet"], merged["outputs.parquet"],
+                   cordis_baseline(merged["outputs.parquet"]))
             .replace("# Pilot coverage", "# IT cohort coverage", 1), encoding="utf-8")
         (staging / "manifest.json").write_text(json.dumps({
             "filter_version": FILTER_VERSION, "snapshot": by_person[1]["snapshot"],
