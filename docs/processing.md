@@ -2,7 +2,7 @@
 
 Each step reads `config/pilot.yaml`. The four published tables are written to `data/processed/`. Column definitions are in [schema.md](schema.md). Source URLs are in [sources.md](sources.md).
 
-The configuration selects projects with an end date in 2018–2022, then draws `sample_size` of them with `seed` as a validation sample. The current sample is 30 projects, seed 42, taken from the CORDIS Horizon 2020 project distribution. It is not the intended size of the dataset. The intended dataset is EU-funded research projects from that end-date window.
+The configuration selects projects with an end date in 2018–2022, then draws `sample_size` of them with `seed` as a validation sample. The current sample is 30 projects, seed 42, taken from the CORDIS Horizon 2020 project distribution. It is only a pipeline check and is not limited to IT. The dataset itself contains only IT projects from that end-date window, collected with the [distributed IT run](distributed-it-scraping.md), which applies the IT filter instead of sampling.
 
 Run the steps in this order. Later pulls use the CORDIS id list from the first step. OpenAlex also needs the DOI lists from the earlier pulls.
 

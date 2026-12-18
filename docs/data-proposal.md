@@ -1,8 +1,10 @@
 # Data proposal: EU research impact
 
-The dataset combines CORDIS, OpenAIRE, OpenAlex, and Zenodo. It connects project funding, consortium information, research outputs, and citation metrics for EU-funded research projects that ended in 2018–2022. Outputs reported by more than one source are merged on the project and the DOI, so publications missing from one source remain in the set. Each project then has comparable indicators, including output counts and citations during and after funding. The citation window is three years after the project end year.
+The dataset combines CORDIS, OpenAIRE, OpenAlex, and Zenodo. It connects project funding, consortium information, research outputs, and citation metrics for EU-funded IT research projects that ended in 2018–2022. Outputs reported by more than one source are merged on the project and the DOI, so publications missing from one source remain in the set. Each project then has comparable indicators, including output counts and citations during and after funding. The citation window is three years after the project end year.
 
-The tables in `data/processed/` are a validation sample of 30 closed projects. All 30 rows of `project_metrics` are in [data-sample.csv](data-sample.csv).
+**Scope: IT projects only.** The dataset is built from CLOSED Horizon 2020 projects that ended in 2018–2022 and match the IT filter on EuroSciVoc labels (5,452 projects in the CORDIS release used in December 2026). It is collected with the [distributed IT run](distributed-it-scraping.md). The 30-project validation sample was drawn earlier across all fields and is only a pipeline check.
+
+The tables in `data/processed/` are that validation sample of 30 closed projects. All 30 rows of `project_metrics` are in [data-sample.csv](data-sample.csv).
 
 ## Sources
 

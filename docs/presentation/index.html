@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EU Research Impact</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='5' cy='12' r='2.6' fill='%23b0122b'/%3E%3Ccircle cx='18' cy='5' r='2.2' fill='none' stroke='%231a1a1a' stroke-width='1.6'/%3E%3Ccircle cx='19' cy='13' r='2.2' fill='none' stroke='%231a1a1a' stroke-width='1.6'/%3E%3Ccircle cx='15' cy='20' r='2.2' fill='none' stroke='%231a1a1a' stroke-width='1.6'/%3E%3Cpath d='M7.4 11 15.9 6M7.6 12.2 16.8 13M7.2 13.6 13.3 18.7' stroke='%231a1a1a' stroke-width='1.4'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Shared symbols -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <!-- One grant, many outputs: a project node linked to its publications -->
+        <symbol id="logo" viewBox="0 0 24 24">
+          <path
+            d="M7.4 11 15.9 6M7.6 12.2 16.8 13M7.2 13.6 13.3 18.7"
+            stroke="#1a1a1a"
+            stroke-width="1.4"
+            fill="none"
+          />
+          <circle
+            cx="18"
+            cy="5"
+            r="2.2"
+            fill="#fff"
+            stroke="#1a1a1a"
+            stroke-width="1.6"
+          />
+          <circle
+            cx="19"
+            cy="13"
+            r="2.2"
+            fill="#fff"
+            stroke="#1a1a1a"
+            stroke-width="1.6"
+          />
+          <circle
+            cx="15"
+            cy="20"
+            r="2.2"
+            fill="#fff"
+            stroke="#1a1a1a"
+            stroke-width="1.6"
+          />
+          <circle cx="5" cy="12" r="2.6" fill="#b0122b" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <main class="viewport">
+      <div class="stage" id="stage" data-current="0">
+        <!-- ============ Title ============ -->
+        <section class="slide s-title" aria-label="Title">
+          <div class="brand rv">
+            <svg aria-hidden="true"><use href="#logo" /></svg>EU Research Impact
+          </div>
+          <h1 class="rv d1">What happens after the grant ends</h1>
+          <p class="desc rv d2">
+            A dataset that links <b>EU-funded research projects</b> to their
+            publications, datasets and software, and measures their impact.
+          </p>
+
+          <ul class="samples" aria-label="Three projects from the sample">
+            <li class="rv d2">
+              <span class="tag">TRANS-ID · €2.0M</span
+              ><q>3,575 citations in the 3-year window</q>
+            </li>
+            <li class="hi rv d3">
+              <span class="tag">OurMythicalChildhood · €1.5M</span
+              ><q>1,883 outputs, 1,638 of them untyped and without a DOI</q>
+            </li>
+            <li class="rv d4">
+              <span class="tag">DDD · €2.9M</span
+              ><q>1,500 citations per million euro</q>
+            </li>
+          </ul>
+
+          <div class="facts rv d3">
+            <div>
+              <div class="n">4</div>
+              <div class="l">public sources joined</div>
+            </div>
+            <div>
+              <div class="n">2018–2022</div>
+              <div class="l">projects that ended in this window</div>
+            </div>
+            <div>
+              <div class="n">30</div>
+              <div class="l">projects in the validation sample</div>
+            </div>
+            <div>
+              <div class="n">3,633</div>
+              <div class="l">linked research outputs</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ The problem ============ -->
+        <section class="slide s-problem" aria-label="Three problems">
+          <h2 class="rv">Three problems before any number is trusted</h2>
+
+          <ul class="qa">
+            <li class="rv d2">
+              <p class="when">Coverage</p>
+              <h3>CORDIS does not list everything</h3>
+              <p class="body">
+                Outputs are pulled by <b>grant number</b> from three more
+                sources, not only from what the project reported.
+              </p>
+            </li>
+            <li class="rv d3">
+              <p class="when">Definition</p>
+              <h3>Raw citations mislead</h3>
+              <p class="body">
+                A highly cited survey is not real impact.
+                <b>Reviews are flagged</b> and every metric is also computed
+                without them and without self-citations.
+              </p>
+            </li>
+            <li class="rv d4">
+              <p class="when">Timing</p>
+              <h3>Results arrive late</h3>
+              <p class="body">
+                Each output is labelled <b>before, during or after</b> the
+                project, and citations are counted in a fixed
+                <b>3-year window</b>.
+              </p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- ============ Coverage ============ -->
+        <section class="slide s-cover" aria-label="What the sample shows">
+          <h2 class="rv">CORDIS misses two thirds of what OpenAIRE finds</h2>
+
+          <div class="cols">
+            <div class="hero rv d1">
+              <div class="big">66.5%</div>
+              <p class="lead">
+                of OpenAIRE outputs with a DOI are
+                <b>not in the CORDIS list</b> for the same project (1,016 of
+                1,527).
+              </p>
+              <p class="after">
+                <b>12%</b> of outputs with a known date were published
+                <b>after</b> the project ended (408 of 3,388).
+              </p>
+            </div>
+
+            <div class="bars rv d2">
+              <p class="cap">
+                Projects with at least one output from each source (n = 30)
+              </p>
+              <div class="bar">
+                <span class="k">OpenAIRE</span
+                ><span class="t"><i style="width: 93.3%"></i></span
+                ><span class="v">93%</span>
+              </div>
+              <div class="bar">
+                <span class="k">OpenAlex</span
+                ><span class="t"><i style="width: 86.7%"></i></span
+                ><span class="v">87%</span>
+              </div>
+              <div class="bar key">
+                <span class="k">CORDIS</span
+                ><span class="t"><i style="width: 73.3%"></i></span
+                ><span class="v">73%</span>
+              </div>
+              <div class="bar">
+                <span class="k">Zenodo</span
+                ><span class="t"><i style="width: 36.7%"></i></span
+                ><span class="v">37%</span>
+              </div>
+              <p class="cap note">
+                Of 3,633 outputs, 36% have a DOI; 73% of those are in OpenAlex,
+                and 87% of those have an FWCI.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Where it comes from ============ -->
+        <section class="slide s-sources" aria-label="Where the data comes from">
+          <h2 class="rv">Where the data comes from</h2>
+          <p class="meta rv d1">
+            The project is the unit. Everything joins on the CORDIS
+            <b>grant agreement number</b>.
+          </p>
+
+          <ul class="src rv d2">
+            <li class="key">
+              <h3>CORDIS</h3>
+              <p class="what">
+                Projects, budgets, consortium, science field, and the
+                publications each project reported
+              </p>
+              <p class="how">Monthly bulk CSV downloads from data.europa.eu</p>
+              <p class="lic">EC reuse decision · CC BY 4.0</p>
+            </li>
+            <li>
+              <h3>OpenAIRE Graph</h3>
+              <p class="what">
+                Publications, datasets and software linked to the grant,
+                including work after the project
+              </p>
+              <p class="how">Graph API, queried by grant number</p>
+              <p class="lic">CC BY</p>
+            </li>
+            <li>
+              <h3>OpenAlex</h3>
+              <p class="what">
+                Work type, citations by year, open access, and <b>FWCI</b>:
+                citations relative to the world average for the same field and
+                year (1.0 = average)
+              </p>
+              <p class="how">By grant number, then any DOI the search missed</p>
+              <p class="lic">CC0 metadata</p>
+            </li>
+            <li>
+              <h3>Zenodo</h3>
+              <p class="what">
+                Records that cite the grant, with views and downloads
+              </p>
+              <p class="how">Records API, queried by grant number</p>
+              <p class="lic">CC0 metadata</p>
+            </li>
+          </ul>
+
+          <p class="foot rv d4">
+            Shared under <b>CC BY 4.0</b>, crediting all four sources. No author
+            names, emails, addresses or VAT numbers are stored.
+          </p>
+        </section>
+
+        <!-- ============ How we got it ============ -->
+        <section class="slide s-pull" aria-label="How we collected it">
+          <h2 class="rv">How we collected it</h2>
+          <p class="meta rv d1">
+            A Python pipeline driven by one config file: <b>closed</b> projects,
+            end date <b>2018–2022</b>, a random sample of <b>30</b>.
+          </p>
+
+          <div class="track pipe five">
+            <div class="meeting rv d2">
+              <div class="pt"></div>
+              <p class="when">pull.cordis</p>
+              <h3>Pick projects</h3>
+              <p class="body">
+                Download the H2020 zips, filter, sort by grant id and draw the
+                sample.
+              </p>
+            </div>
+            <div class="meeting rv d3">
+              <div class="pt"></div>
+              <p class="when">pull.openaire</p>
+              <h3>Outputs by grant</h3>
+              <p class="body">
+                Every research product linked to the grant, with cursor paging.
+              </p>
+            </div>
+            <div class="meeting rv d3">
+              <div class="pt"></div>
+              <p class="when">pull.zenodo</p>
+              <h3>Deposits</h3>
+              <p class="body">
+                Three grant-number queries, with the results merged.
+              </p>
+            </div>
+            <div class="meeting rv d4">
+              <div class="pt"></div>
+              <p class="when">pull.openalex</p>
+              <h3>Citation data</h3>
+              <p class="body">
+                Search by grant number, then look up any known DOI the search
+                missed.
+              </p>
+            </div>
+            <div class="meeting rv d5">
+              <div class="pt"></div>
+              <p class="when">pull.citations</p>
+              <h3>Self-citations</h3>
+              <p class="body">
+                Count citing works that share <b>no author</b> with the cited
+                work, per year.
+              </p>
+            </div>
+          </div>
+
+          <p class="foot rv d5">
+            Every raw response is cached on disk, so a rerun repeats no
+            requests.
+          </p>
+        </section>
+
+        <!-- ============ How we cleaned it ============ -->
+        <section class="slide s-clean" aria-label="How we cleaned it">
+          <h2 class="rv">How we cleaned it</h2>
+          <p class="meta rv d1">
+            Four output lists become one. Labels are assigned by our rules, not
+            copied from one source.
+          </p>
+
+          <ul class="ledger rv d2">
+            <li class="key">
+              <h3>Merge duplicates</h3>
+              <p>
+                Rows sharing a <b>project and DOI</b> (a paper’s permanent id)
+                collapse into one; rows without a DOI stay separate
+              </p>
+            </li>
+            <li>
+              <h3>Drop false DOIs</h3>
+              <p>
+                Grant DOIs <code>10.3030/…</code> and funder DOIs
+                <code>10.13039/…</code> are not outputs
+              </p>
+            </li>
+            <li>
+              <h3>Resolve conflicts</h3>
+              <p>
+                A full date beats a year-only date; citations and FWCI come from
+                OpenAlex; open access if any source says so
+              </p>
+            </li>
+            <li>
+              <h3>One type vocabulary</h3>
+              <p>
+                Dozens of source strings map to
+                <b>article, review, dataset, software, other</b>; review wins on
+                a merge
+              </p>
+            </li>
+            <li>
+              <h3>Timing label</h3>
+              <p>
+                Publication date against project start and end; a year-only date
+                is compared by year
+              </p>
+            </li>
+            <li>
+              <h3>Keep provenance</h3>
+              <p>
+                A <code>sources</code> column records which of the four sources
+                asserted each link
+              </p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- ============ The tables ============ -->
+        <section class="slide s-tables" aria-label="The four tables">
+          <h2 class="rv">Four tables, one key</h2>
+          <p class="meta rv d1">
+            Four Parquet files, about <b>150 KB</b> for the sample. Every table
+            joins on <code>project_id</code>.
+          </p>
+
+          <div class="schema rv d2">
+            <svg class="wires" viewBox="0 0 1640 560" aria-hidden="true">
+              <path d="M560 280 C640 280 640 90 720 90" />
+              <path d="M560 280 L720 280" />
+              <path d="M560 280 C640 280 640 470 720 470" />
+            </svg>
+            <div
+              class="tbl key"
+              style="left: 0; top: 150px; width: 560px; height: 260px"
+            >
+              <div class="hd">
+                <h3>projects</h3>
+                <span>30 rows</span>
+              </div>
+              <p>
+                title, objective, programme, EuroSciVoc field, EU contribution,
+                start and end, coordinator country
+              </p>
+            </div>
+            <div
+              class="tbl"
+              style="left: 720px; top: 0; width: 920px; height: 180px"
+            >
+              <div class="hd">
+                <h3>organisations</h3>
+                <span>159 rows</span>
+              </div>
+              <p>
+                legal name, country, role, type: university, research body,
+                company, public body
+              </p>
+            </div>
+            <div
+              class="tbl"
+              style="left: 720px; top: 190px; width: 920px; height: 180px"
+            >
+              <div class="hd">
+                <h3>outputs</h3>
+                <span>3,633 rows</span>
+              </div>
+              <p>
+                DOI, type, date, timing, citations in window, without
+                self-citations, FWCI, citation percentile, open access, sources
+              </p>
+            </div>
+            <div
+              class="tbl"
+              style="left: 720px; top: 380px; width: 920px; height: 180px"
+            >
+              <div class="hd">
+                <h3>project_metrics</h3>
+                <span>30 rows</span>
+              </div>
+              <p>22 indicators per project, summed from the labelled outputs</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Sample ============ -->
+        <section class="slide s-sample" aria-label="Sample rows">
+          <h2 class="rv">A look at the sample</h2>
+          <p class="meta rv d1">
+            Rows from <code>project_metrics</code>. Citations are counted up to
+            <b>3 years</b> after the end year.
+          </p>
+
+          <table class="grid rv d2">
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th>Outputs</th>
+                <th>During / after</th>
+                <th>Citations</th>
+                <th>No self-cites</th>
+                <th>Citations per €1M</th>
+                <th>Open access</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hi">
+                <td>TRANS-ID</td>
+                <td>171</td>
+                <td>84 / 86</td>
+                <td>3,575</td>
+                <td>2,865</td>
+                <td>1,793</td>
+                <td>100%</td>
+              </tr>
+              <tr>
+                <td>DDD</td>
+                <td>139</td>
+                <td>103 / 36</td>
+                <td>4,405</td>
+                <td>3,672</td>
+                <td>1,500</td>
+                <td>100%</td>
+              </tr>
+              <tr class="hi">
+                <td>OurMythicalChildhood</td>
+                <td>1,883</td>
+                <td>1,852 / 27</td>
+                <td>96</td>
+                <td>82</td>
+                <td>64</td>
+                <td>99%</td>
+              </tr>
+              <tr>
+                <td>PLATINUM</td>
+                <td>296</td>
+                <td>277 / 16</td>
+                <td>55</td>
+                <td>47</td>
+                <td>37</td>
+                <td>69%</td>
+              </tr>
+              <tr class="dim">
+                <td>MIGRATE</td>
+                <td>155</td>
+                <td>89 / 49</td>
+                <td>2,393</td>
+                <td>1,877</td>
+                <td>—</td>
+                <td>97%</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ============ How we will use it ============ -->
+        <section class="slide s-use" aria-label="How we will use it">
+          <div class="cols">
+            <div>
+              <h2 class="rv">Does the ranking change?</h2>
+              <p class="lead rv d1">
+                Rank the same projects twice: by
+                <b>publications reported to CORDIS</b>, and by
+                <b>citations per €1M</b> in the window, without reviews or
+                self-citations.
+              </p>
+            </div>
+
+            <div class="slope rv d2">
+              <div class="hd">
+                <span>Rank by CORDIS publications</span
+                ><span>Rank by citations per €1M</span>
+              </div>
+              <p class="legend">
+                <span class="up">Rises</span><span class="down">Falls</span>
+              </p>
+              <svg
+                viewBox="0 0 760 520"
+                role="img"
+                aria-label="Ranking change: TRANS-ID rises from 8th to 1st, DDD from 3rd to 2nd, SPIN-PORICS from 6th to 3rd; OurMythicalChildhood falls from 1st to 10th, PLATINUM from 2nd to 12th."
+              >
+                <line class="lane" x1="150" y1="20" x2="150" y2="500" />
+                <line class="lane" x1="610" y1="20" x2="610" y2="500" />
+                <!-- rank r -> y = 20 + (r-1)*40 -->
+                <path class="up" d="M150 300 L610 20" />
+                <path class="up" d="M150 100 L610 60" />
+                <path class="up" d="M150 220 L610 100" />
+                <path class="down" d="M150 20 L610 380" />
+                <path class="down" d="M150 60 L610 460" />
+                <g class="lbl l">
+                  <text x="130" y="26">OurMythicalChildhood 1</text>
+                  <text x="130" y="66">PLATINUM 2</text>
+                  <text x="130" y="106">DDD 3</text>
+                  <text x="130" y="226">SPIN-PORICS =6</text>
+                  <text x="130" y="306">TRANS-ID 8</text>
+                </g>
+                <g class="lbl r">
+                  <text x="630" y="26">1 TRANS-ID</text>
+                  <text x="630" y="66">2 DDD</text>
+                  <text x="630" y="106">3 SPIN-PORICS</text>
+                  <text x="630" y="386">10 OurMythical…</text>
+                  <text x="630" y="466">12 PLATINUM</text>
+                </g>
+                <g class="dots">
+                  <circle cx="150" cy="20" r="7" />
+                  <circle cx="150" cy="60" r="7" />
+                  <circle cx="150" cy="100" r="7" />
+                  <circle cx="150" cy="220" r="7" />
+                  <circle cx="150" cy="300" r="7" />
+                  <circle cx="610" cy="20" r="7" />
+                  <circle cx="610" cy="60" r="7" />
+                  <circle cx="610" cy="100" r="7" />
+                  <circle cx="610" cy="380" r="7" />
+                  <circle cx="610" cy="460" r="7" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ How we will improve it ============ -->
+        <section class="slide s-next" aria-label="How we will improve it">
+          <h2 class="rv">What we improve next</h2>
+
+          <div class="road">
+            <span class="solid"></span>
+            <div class="stop now rv d1">
+              <div class="pin"></div>
+              <p class="when">Today</p>
+              <h3>Validation sample</h3>
+              <p class="what">
+                30 projects, all four sources, four tables and a coverage report
+              </p>
+            </div>
+            <div class="stop rv d2">
+              <div class="pin"></div>
+              <p class="when">Scale</p>
+              <h3>All closed projects</h3>
+              <p class="what">
+                Every H2020 project that ended in <b>2018–2022</b>, with an
+                OpenAlex API key for the citation pulls
+              </p>
+            </div>
+            <div class="stop rv d3">
+              <div class="pin"></div>
+              <p class="when">Fill the gaps</p>
+              <h3>Better links</h3>
+              <p class="what">
+                <b>13 of 30</b> projects lack an EU contribution; <b>64%</b> of
+                outputs have no DOI. Try the CORDIS factsheets and matching on
+                titles
+              </p>
+            </div>
+            <div class="stop goal rv d4">
+              <div class="pin"></div>
+              <p class="when">Add</p>
+              <h3>Results text</h3>
+              <p class="what">
+                The final results summary, for text models, once a source with
+                the text is found
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Possible uses ============ -->
+        <section class="slide s-uses" aria-label="Possible uses">
+          <h2 class="rv">Two directions for the dataset</h2>
+
+          <ul class="qa" style="grid-template-columns: repeat(2, 1fr)">
+            <li class="rv d2">
+              <h3>What makes a project pay off</h3>
+              <p class="body">
+                Compare high and low performers by
+                <b>country, partner type, consortium size and field</b>, using
+                the collaboration network and topic clusters of the objectives.
+              </p>
+            </li>
+            <li class="rv d3">
+              <h3>Reporting and open access</h3>
+              <p class="body">
+                Flag projects whose <b>CORDIS list misses</b> most of their
+                outputs, track <b>open access</b> rates, and measure how much
+                work arrives <b>after</b> the grant ends.
+              </p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- ============ Closing ============ -->
+        <section class="slide s-close" aria-label="Summary">
+          <div class="cols">
+            <div>
+              <h2 class="rv">The dataset in five lines</h2>
+              <ul class="recap">
+                <li class="rv d1">
+                  <span class="k">Source</span>
+                  <span class="v"
+                    ><b>CORDIS, OpenAIRE, OpenAlex, Zenodo</b>, joined on the
+                    grant number</span
+                  >
+                </li>
+                <li class="rv d1">
+                  <span class="k">Collected</span>
+                  <span class="v"
+                    >A cached Python pipeline; <b>30-project</b> validation
+                    sample</span
+                  >
+                </li>
+                <li class="rv d2">
+                  <span class="k">Cleaned</span>
+                  <span class="v"
+                    >Merged on project and DOI, <b>one type vocabulary</b>, a
+                    fixed 3-year window</span
+                  >
+                </li>
+                <li class="rv d2">
+                  <span class="k">Use</span>
+                  <span class="v"
+                    >Does <b>citations per euro</b> reorder the projects? On the
+                    sample, yes</span
+                  >
+                </li>
+                <li class="rv d3">
+                  <span class="k">Next</span>
+                  <span class="v"
+                    >All closed projects, <b>fewer gaps</b> in budgets and
+                    DOIs</span
+                  >
+                </li>
+              </ul>
+            </div>
+            <div class="thanks">
+              <div class="big rv d2">Thank you.</div>
+              <div class="q rv d3">
+                Questions?
+                <svg class="ring" viewBox="0 0 440 150" aria-hidden="true">
+                  <path
+                    pathLength="1"
+                    d="M262 10 C140 2 16 24 12 76 C8 126 124 144 234 140 C344 136 434 114 430 70 C426 28 352 8 274 12 C244 13 218 18 198 26"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="chrome-bottom">
+          <div class="wordmark">
+            <svg aria-hidden="true"><use href="#logo" /></svg>EU Research Impact
+          </div>
+          <span class="counter" id="counter"></span>
+        </footer>
+        <div class="progress"><i id="bar"></i></div>
+      </div>
+    </main>
+
+    <div class="controls" aria-label="Presentation controls">
+      <button id="prev" type="button" aria-label="Previous slide">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button id="next" type="button" aria-label="Next slide">
+        <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+      <button id="fs" type="button" aria-label="Toggle fullscreen">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+        </svg>
+      </button>
+    </div>
+    <div class="hint">
+      <kbd>←</kbd> <kbd>→</kbd> or <kbd>Space</kbd> to navigate ·
+      <kbd>F</kbd> fullscreen
+    </div>
+
+    <script src="deck.js"></script>
+  </body>
+</html>

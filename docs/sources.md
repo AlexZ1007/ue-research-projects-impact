@@ -1,6 +1,6 @@
 # Sources
 
-Projects come from CORDIS. Outputs are attached by the grant agreement number, the id in `https://cordis.europa.eu/project/id/{id}`. The dataset covers EU-funded research projects that ended in 2018–2022. The current build reads a validation sample, not the full set of such projects.
+Projects come from CORDIS. Outputs are attached by the grant agreement number, the id in `https://cordis.europa.eu/project/id/{id}`. The dataset covers only EU-funded IT research projects that ended in 2018–2022 (see the [distributed IT run](distributed-it-scraping.md)). The tables now in `data/processed/` are an earlier 30-project validation sample drawn across all fields.
 
 | Source | What it supplies | How it is read |
 | --- | --- | --- |

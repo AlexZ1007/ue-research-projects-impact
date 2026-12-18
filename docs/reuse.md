@@ -1,6 +1,6 @@
 # Reuse
 
-The four tables in `data/processed/` can be published. They are a derived dataset: rows are relabelled and aggregated, and they are not a copy of any source database. The tables now in the repository are a validation sample of 30 EU-funded projects that ended in 2018–2022. That sample is not the intended size of the dataset.
+The four tables in `data/processed/` can be published. They are a derived dataset: rows are relabelled and aggregated, and they are not a copy of any source database. The tables now in the repository are a validation sample of 30 EU-funded projects that ended in 2018–2022. That sample was drawn across all fields; the dataset itself contains only IT projects.
 
 Share the tables under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): name CORDIS and OpenAIRE, link this licence, point to [processing.md](processing.md) for what was changed, and do not present the result as endorsed by any provider. OpenAlex and Zenodo metadata do not require attribution. Name them as well.
 
