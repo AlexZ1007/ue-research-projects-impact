@@ -41,15 +41,15 @@
 
           <ul class="samples" aria-label="Where we are">
             <li class="rv d2"><span class="tag">COHORT</span><q>5,452 Horizon 2020 IT projects, ended 2018–2022</q></li>
-            <li class="hi rv d3"><span class="tag">DONE</span><q>1,817 projects collected, four tables built</q></li>
-            <li class="rv d4"><span class="tag">PENDING</span><q>Self-citation counts, other 3,635 projects</q></li>
+            <li class="hi rv d3"><span class="tag">DONE</span><q>3,634 projects merged (workers 2 and 3)</q></li>
+            <li class="rv d4"><span class="tag">PENDING</span><q>Self-citation counts, worker 1’s 1,818 projects</q></li>
           </ul>
 
           <div class="facts rv d3">
             <div><div class="n">4</div><div class="l">public sources joined</div></div>
-            <div><div class="n">1,817</div><div class="l">projects collected</div></div>
-            <div><div class="n">11,271</div><div class="l">organisation rows</div></div>
-            <div><div class="n">180,861</div><div class="l">raw output records</div></div>
+            <div><div class="n">3,634</div><div class="l">projects merged</div></div>
+            <div><div class="n">22,654</div><div class="l">organisation rows</div></div>
+            <div><div class="n">216,225</div><div class="l">output rows</div></div>
           </div>
         </section>
 
@@ -62,23 +62,23 @@
               <div class="big">66%</div>
               <p class="lead">
                 of OpenAIRE output DOIs are <b>not in the CORDIS list</b>
-                (37,254 of 56,507)
+                (72,872 of 109,695)
               </p>
             </div>
 
             <div class="bars rv d2">
-              <p class="cap">Raw output records per source, 1,817 projects</p>
+              <p class="cap">Output rows per source, 3,634 projects (Zenodo incomplete)</p>
               <div class="bar">
-                <span class="k">OpenAIRE</span><span class="t"><i style="width: 100%"></i></span><span class="v">79,872</span>
+                <span class="k">OpenAIRE</span><span class="t"><i style="width: 100%"></i></span><span class="v">148,473</span>
               </div>
               <div class="bar">
-                <span class="k">OpenAlex</span><span class="t"><i style="width: 78.9%"></i></span><span class="v">63,050</span>
+                <span class="k">OpenAlex</span><span class="t"><i style="width: 81.5%"></i></span><span class="v">121,008</span>
               </div>
               <div class="bar key">
-                <span class="k">CORDIS</span><span class="t"><i style="width: 33%"></i></span><span class="v">26,384</span>
+                <span class="k">CORDIS</span><span class="t"><i style="width: 35.1%"></i></span><span class="v">52,052</span>
               </div>
               <div class="bar">
-                <span class="k">Zenodo</span><span class="t"><i style="width: 14.5%"></i></span><span class="v">11,555</span>
+                <span class="k">Zenodo</span><span class="t"><i style="width: 11.7%"></i></span><span class="v">17,429</span>
               </div>
             </div>
           </div>
@@ -87,17 +87,17 @@
         <!-- ============ 3. Table counts ============ -->
         <section class="slide s-sample" aria-label="Table counts">
           <h2 class="rv">Current table counts</h2>
-          <p class="meta rv d1">Built for <b>1,817</b> of 5,452 projects</p>
+          <p class="meta rv d1">Preview of <b>3,634</b> of 5,452 projects</p>
 
           <table class="grid rv d2">
             <thead>
               <tr><th>Table</th><th>One row per</th><th>Rows</th><th>Columns</th></tr>
             </thead>
             <tbody>
-              <tr><td>projects</td><td>grant</td><td>1,817</td><td>14</td></tr>
-              <tr><td>organisations</td><td>organisation on a grant</td><td>11,271</td><td>7</td></tr>
-              <tr><td>outputs</td><td>project and output</td><td>111,265</td><td>17</td></tr>
-              <tr><td>project_metrics</td><td>grant</td><td>1,817</td><td>23</td></tr>
+              <tr><td>projects</td><td>grant</td><td>3,634</td><td>14</td></tr>
+              <tr><td>organisations</td><td>organisation on a grant</td><td>22,654</td><td>7</td></tr>
+              <tr><td>outputs</td><td>project and output</td><td>216,225</td><td>17</td></tr>
+              <tr><td>project_metrics</td><td>grant</td><td>3,634</td><td>23</td></tr>
             </tbody>
           </table>
         </section>
@@ -151,9 +151,9 @@
               <tr><th>Problem</th><th>How often</th><th>Found by</th><th>Fixed?</th></tr>
             </thead>
             <tbody>
-              <tr><td>Outputs without a DOI are not merged</td><td>22% (40,125 of 180,861)</td><td>Table counts</td><td>No</td></tr>
-              <tr><td>A few projects dominate output counts</td><td>INSIGHTS has 12% of OpenAIRE records (9,298)</td><td>Per-project counts</td><td>No</td></tr>
-              <tr><td>DOIs with text after a comma</td><td>6 of 62,958</td><td>OpenAlex crash</td><td>Skipped</td></tr>
+              <tr><td>Outputs without a DOI are not merged</td><td>38% (82,655 of 216,225)</td><td>Table counts</td><td>No</td></tr>
+              <tr><td>A few projects dominate output counts</td><td>One project has 6% of OpenAIRE outputs (9,464)</td><td>Per-project counts</td><td>No</td></tr>
+              <tr><td>DOIs with text after a comma</td><td>6 of 62,958 (worker 3 run)</td><td>OpenAlex crash</td><td>Skipped</td></tr>
             </tbody>
           </table>
         </section>
@@ -169,7 +169,7 @@
               <div class="pin"></div>
               <p class="when">Today</p>
               <h3>Tables built</h3>
-              <p class="what">1,817 projects</p>
+              <p class="what">3,634 projects</p>
             </div>
             <div class="stop rv d2">
               <div class="pin"></div>

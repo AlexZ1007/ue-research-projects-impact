@@ -15,11 +15,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from eu_impact.config import DATA, ROOT
+from eu_impact.config import ROOT
+from eu_impact.distributed import cordis_baseline
 
 log = logging.getLogger(__name__)
 
-SOURCE = DATA / "runs" / "worker-3" / "preview"
+SOURCE = ROOT / "data" / "runs" / "merged-preview"
 OUTPUT = ROOT / "docs" / "comparison.html"
 TEMPLATE = Path(__file__).with_name("compare_page.html")
 # The first two are the tables shown when the page opens.
@@ -78,11 +79,12 @@ def main() -> None:
     source = parser.parse_args().source.resolve()
     if not (source / "projects.parquet").exists():
         raise SystemExit(f"No projects.parquet in {source}.")
+    outputs = pd.read_parquet(source / "outputs.parquet")
     data = table_data(
         pd.read_parquet(source / "projects.parquet"),
         pd.read_parquet(source / "project_metrics.parquet"),
-        pd.read_parquet(source / "outputs.parquet"),
-        pd.read_parquet(source.parent / "interim" / "cordis_publications.parquet"),
+        outputs,
+        cordis_baseline(outputs),
     )
     OUTPUT.write_text(render(data, TEMPLATE.read_text(encoding="utf-8")), encoding="utf-8")
     log.info("wrote %s (%s projects from %s)", OUTPUT, len(data["rows"]), source)
