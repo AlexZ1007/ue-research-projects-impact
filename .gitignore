@@ -12,6 +12,7 @@ data/interim/
 # Distributed cohort runs and merged outputs
 # The preview tables behind docs/comparison.html are the exception.
 data/runs/*
+!data/runs/merged-preview/
 !data/runs/worker-3/
 data/runs/worker-3/*
 !data/runs/worker-3/preview/

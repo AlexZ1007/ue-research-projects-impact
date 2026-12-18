@@ -24,9 +24,15 @@ The coverage note for this sample is `data/processed/coverage.md`.
 
 `data/runs/worker-3/preview/` holds the tables for one of the three cohort workers: 1,817 projects, with a coverage note in `coverage.md`. Self-citation counts are empty in these tables.
 
+`data/runs/merged-preview/` combines workers 2 and 3: 3,634 of the 5,452 projects, without worker 1. `overview.csv` has one row per project. Zenodo was pulled for only the first 1,000 projects of worker 2. To rebuild it:
+
+```bash
+uv run python -m eu_impact.build.preview_merge
+```
+
 ## Comparison page
 
-This writes `docs/comparison.html`, two searchable tables that rank projects by any two metrics, starting with CORDIS publications and citations per million euro (reviews left out). It reads the tables in `data/runs/worker-3/preview/` and the CORDIS publication list in `data/runs/worker-3/interim/`; `--source` names another folder. When the tables have no self-citation counts, self-citations are included. Open the file in a browser.
+This writes `docs/comparison.html`, two searchable tables that rank projects by any two metrics, starting with CORDIS publications and citations per million euro (reviews left out). It reads the tables in `data/runs/merged-preview/`; `--source` names another folder. CORDIS publications are the output rows that CORDIS reported. When the tables have no self-citation counts, self-citations are included. Open the file in a browser.
 
 ```bash
 uv run python -m eu_impact.build.compare_page
