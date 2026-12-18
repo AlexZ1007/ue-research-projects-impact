@@ -19,3 +19,11 @@ uv run duckdb -c "SELECT * FROM 'data/processed/project_metrics.parquet' LIMIT 3
 ```
 
 The coverage note for this sample is `data/processed/coverage.md`.
+
+## Comparison page
+
+This writes `docs/comparison.html`, two searchable tables that rank projects by any two metrics, starting with CORDIS publications and citations per million euro (reviews left out). It reads the tables in `data/runs/worker-3/preview/` and the CORDIS publication list in `data/runs/worker-3/interim/`; `--source` names another folder. When the tables have no self-citation counts, self-citations are included. Open the file in a browser.
+
+```bash
+uv run python -m eu_impact.build.compare_page
+```

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does the ranking change?</title>
+<style>
+body{margin:0;background:#fff;color:#1a1a1a;font:15px/1.45 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 8px}
+p{color:#5f5b57;margin:0 0 12px;font-size:13px}
+select{font:inherit;padding:4px 8px;border:1px solid #bbb;border-radius:6px;max-width:100%;margin:0 0 8px}
+input{font:inherit;padding:6px 10px;border:1px solid #bbb;border-radius:6px;width:min(320px,100%)}
+.tables{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;margin-top:16px}
+@media (max-width:600px){.tables{grid-template-columns:1fr}}
+.scroll{max-height:70vh;overflow:auto;border:1px solid #dcdcdc;border-radius:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:5px 7px;text-align:right;border-bottom:1px solid #eee}
+th{position:sticky;top:0;background:#fff;color:#5f5b57;font-size:12px;border-bottom:1px solid #bbb}
+th:nth-child(2),td:nth-child(2){text-align:left;overflow-wrap:anywhere}
+.up{color:#006c10}.down{color:#ab0e2b}#right td:last-child{white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<h1>Does the ranking change?</h1>
+<input id="search" type="search" placeholder="Search by project name" aria-label="Search by project name">
+<p id="count" style="margin-top:8px"></p>
+<div class="tables">
+  <div><h2><label for="leftMetric">Rank by</label></h2><select id="leftMetric"></select><div class="scroll"><table id="left"></table></div></div>
+  <div><h2><label for="rightMetric">Rank by</label></h2><select id="rightMetric"></select><div class="scroll"><table id="right"></table></div></div>
+</div>
+</main>
+<script>
+const DATA = __DATA__;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $ = id => document.getElementById(id);
+const fmt = (key, v) => v == null ? '–'
+  : key.startsWith('pct_') ? Math.round(v * 100) + '%'
+  : v.toLocaleString('en-US', {maximumFractionDigits: v < 100 ? 2 : 0});
+// Places gained going from the left rank to the right rank.
+const change = r => {
+  if (r.l.rank == null) return '–';
+  const d = r.l.rank - r.r.rank;
+  return d > 0 ? `<span class="up">▲ +${d}</span>` : d < 0 ? `<span class="down">▼ −${-d}</span>` : '0';
+};
+
+let left = [], right = [];
+// Both rankings cover the same projects, those with a value for both metrics. Equal values share a rank.
+function rank() {
+  const i = +$('leftMetric').value, j = +$('rightMetric').value;
+  const rows = DATA.rows.map(p => ({name: p.name, l: {value: p.values[i]}, r: {value: p.values[j]}}));
+  const rated = rows.filter(r => r.l.value != null && r.r.value != null);
+  for (const side of ['l', 'r']) {
+    const sorted = [...rated].sort((a, b) => b[side].value - a[side].value);
+    sorted.forEach((r, n) => r[side].rank = n && sorted[n - 1][side].value === r[side].value ? sorted[n - 1][side].rank : n + 1);
+  }
+  const by = side => [...rows].sort((a, b) => (a[side].rank ?? Infinity) - (b[side].rank ?? Infinity) || a.name.localeCompare(b.name));
+  left = by('l'); right = by('r');
+}
+
+function draw() {
+  const query = $('search').value.trim().toLowerCase();
+  const match = r => r.name.toLowerCase().includes(query);
+  const [lk, ll] = DATA.metrics[+$('leftMetric').value], [rk, rl] = DATA.metrics[+$('rightMetric').value];
+  const shown = left.filter(match);
+  $('left').innerHTML = `<tr><th>Rank</th><th>Project</th><th>${esc(ll)}</th></tr>`
+    + shown.map(r => `<tr><td>${r.l.rank ?? '–'}</td><td>${esc(r.name)}</td><td>${fmt(lk, r.l.value)}</td></tr>`).join('');
+  $('right').innerHTML = `<tr><th>Rank</th><th>Project</th><th>${esc(rl)}</th><th>Change</th></tr>`
+    + right.filter(match).map(r => `<tr><td>${r.r.rank ?? '–'}</td><td>${esc(r.name)}</td><td>${fmt(rk, r.r.value)}</td><td>${change(r)}</td></tr>`).join('');
+  $('count').textContent = `Showing ${shown.length} of ${DATA.rows.length} projects.`;
+}
+
+['leftMetric', 'rightMetric'].forEach((id, side) => {
+  $(id).innerHTML = DATA.metrics.map(([, label], n) => `<option value="${n}"${n === side ? ' selected' : ''}>${esc(label)}</option>`).join('');
+  $(id).addEventListener('change', () => { rank(); draw(); });
+});
+$('search').addEventListener('input', draw);
+rank();
+draw();
+</script>
+</body>
+</html>
