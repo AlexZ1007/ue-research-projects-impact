@@ -159,7 +159,10 @@ def _batches(dois: list[str], size: int) -> list[list[str]]:
     plain: list[str] = []
     batches: list[list[str]] = []
     for doi in dois:
-        if any(char in doi for char in "|, "):
+        if "," in doi or "|" in doi:
+            # OpenAlex reads these as filter operators and answers 400.
+            log.warning("skipping malformed DOI %s", doi)
+        elif " " in doi:
             batches.append([doi])
         else:
             plain.append(doi)

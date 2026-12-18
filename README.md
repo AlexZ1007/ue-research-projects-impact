@@ -1,12 +1,14 @@
 # EU research impact dataset
 
-The dataset combines CORDIS, OpenAIRE, OpenAlex, and Zenodo for EU-funded research projects that ended in 2018–2022. It connects project funding and consortium information with research outputs and citation metrics. Outputs found in more than one source are merged, so a publication missing from one source can still be included. Each project has comparable indicators, including citations during and after funding.
+**Scope: IT projects only.** The dataset is built from CLOSED Horizon 2020 projects that ended in 2018–2022 and match the IT filter on EuroSciVoc labels (5,452 projects in the CORDIS release used in December 2026). It is collected with the [distributed IT run](docs/distributed-it-scraping.md). The 30-project validation sample was drawn earlier across all fields and is only a pipeline check.
 
-The tables in `data/processed/` are a validation sample of 30 projects, drawn with seed 42 after sorting by grant id. The sample is for testing. It is not the intended size of the dataset. The final number of projects is not fixed.
+The dataset combines CORDIS, OpenAIRE, OpenAlex, and Zenodo for EU-funded IT research projects that ended in 2018–2022. It connects project funding and consortium information with research outputs and citation metrics. Outputs found in more than one source are merged, so a publication missing from one source can still be included. Each project has comparable indicators, including citations during and after funding.
+
+The tables in `data/processed/` are a validation sample of 30 projects, drawn with seed 42 after sorting by grant id. The sample is for testing. It is not the intended size of the dataset, which is the 5,452 IT projects.
 
 ## Scope
 
-- EU-funded research projects with status `CLOSED` and an end date in 2018–2022.
+- EU-funded **IT** research projects only, with status `CLOSED` and an end date in 2018–2022.
 - Outputs linked on the CORDIS grant agreement number.
 - Citation window: 3 years after the project end year (`config/pilot.yaml`).
 - Four Parquet tables: `projects`, `organisations`, `outputs`, `project_metrics`.

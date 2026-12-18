@@ -1,6 +1,6 @@
 # IT Cohort — Distributed Scraping
 
-Build the full IT subset of the existing Horizon 2020 scope (CLOSED projects ending 2018–2022, three-year citation window). The normal 30-project pilot remains unchanged without distributed mode.
+The dataset contains only IT projects. This run builds the full IT subset of the existing Horizon 2020 scope (CLOSED projects ending 2018–2022, three-year citation window). The normal 30-project pilot remains unchanged without distributed mode.
 
 ## Set up on every computer
 
@@ -26,7 +26,7 @@ All three workers can start at the same time. Each downloads the CORDIS bulk ZIP
 
 Use the same code revision and `config/pilot.yaml` on all computers. Start during the same source release; the merge compares SHA-256 hashes of the CSV contents (not ZIP packaging) and configuration to reject mismatched snapshots. If a source actually changes during the run, do not mix the results: rerun the affected worker(s) against a common release. The optional `--prepare-only` command just counts the cohort locally; it is not required.
 
-The filter matches IT-related EuroSciVoc paths or titles (including computer science, information technology, software, AI, security, networks, data science and robotics). This is a transparent heuristic, not a validated exhaustive taxonomy. The sorted grant IDs are assigned round-robin: for 1,600 grants that is 534, 533 and 533.
+The filter matches IT-related EuroSciVoc paths or titles (including computer science, information technology, software, AI, security, networks, data science and robotics). This is a transparent heuristic, not a validated exhaustive taxonomy. The sorted grant IDs are assigned round-robin: the 5,452 grants of the December 2026 run split into 1,818, 1,817 and 1,817.
 
 ## Run overnight
 

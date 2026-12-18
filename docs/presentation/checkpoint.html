@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EU Research Impact · Checkpoint</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='5' cy='12' r='2.6' fill='%23b0122b'/%3E%3Ccircle cx='18' cy='5' r='2.2' fill='none' stroke='%231a1a1a' stroke-width='1.6'/%3E%3Ccircle cx='19' cy='13' r='2.2' fill='none' stroke='%231a1a1a' stroke-width='1.6'/%3E%3Ccircle cx='15' cy='20' r='2.2' fill='none' stroke='%231a1a1a' stroke-width='1.6'/%3E%3Cpath d='M7.4 11 15.9 6M7.6 12.2 16.8 13M7.2 13.6 13.3 18.7' stroke='%231a1a1a' stroke-width='1.4'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="logo" viewBox="0 0 24 24">
+          <path d="M7.4 11 15.9 6M7.6 12.2 16.8 13M7.2 13.6 13.3 18.7" stroke="#1a1a1a" stroke-width="1.4" fill="none" />
+          <circle cx="18" cy="5" r="2.2" fill="#fff" stroke="#1a1a1a" stroke-width="1.6" />
+          <circle cx="19" cy="13" r="2.2" fill="#fff" stroke="#1a1a1a" stroke-width="1.6" />
+          <circle cx="15" cy="20" r="2.2" fill="#fff" stroke="#1a1a1a" stroke-width="1.6" />
+          <circle cx="5" cy="12" r="2.6" fill="#b0122b" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <main class="viewport">
+      <div class="stage" id="stage" data-current="0">
+        <!-- ============ 1. Title ============ -->
+        <section class="slide s-title" aria-label="Title">
+          <div class="brand rv">
+            <svg aria-hidden="true"><use href="#logo" /></svg>EU Research Impact · Checkpoint
+          </div>
+          <h1 class="rv d1">What happens after the grant ends</h1>
+          <p class="desc rv d2">Alexandru Zamfir, Cosmin Marășoiu, Delia Tapai</p>
+
+          <ul class="samples" aria-label="Where we are">
+            <li class="rv d2"><span class="tag">COHORT</span><q>5,452 Horizon 2020 IT projects, ended 2018–2022</q></li>
+            <li class="hi rv d3"><span class="tag">DONE</span><q>1,817 projects collected, four tables built</q></li>
+            <li class="rv d4"><span class="tag">PENDING</span><q>Self-citation counts, other 3,635 projects</q></li>
+          </ul>
+
+          <div class="facts rv d3">
+            <div><div class="n">4</div><div class="l">public sources joined</div></div>
+            <div><div class="n">1,817</div><div class="l">projects collected</div></div>
+            <div><div class="n">11,271</div><div class="l">organisation rows</div></div>
+            <div><div class="n">180,861</div><div class="l">raw output records</div></div>
+          </div>
+        </section>
+
+        <!-- ============ 2. Coverage ============ -->
+        <section class="slide s-cover" aria-label="Why four sources">
+          <h2 class="rv">CORDIS alone misses most outputs</h2>
+
+          <div class="cols">
+            <div class="hero rv d1">
+              <div class="big">66%</div>
+              <p class="lead">
+                of OpenAIRE output DOIs are <b>not in the CORDIS list</b>
+                (37,254 of 56,507)
+              </p>
+            </div>
+
+            <div class="bars rv d2">
+              <p class="cap">Raw output records per source, 1,817 projects</p>
+              <div class="bar">
+                <span class="k">OpenAIRE</span><span class="t"><i style="width: 100%"></i></span><span class="v">79,872</span>
+              </div>
+              <div class="bar">
+                <span class="k">OpenAlex</span><span class="t"><i style="width: 78.9%"></i></span><span class="v">63,050</span>
+              </div>
+              <div class="bar key">
+                <span class="k">CORDIS</span><span class="t"><i style="width: 33%"></i></span><span class="v">26,384</span>
+              </div>
+              <div class="bar">
+                <span class="k">Zenodo</span><span class="t"><i style="width: 14.5%"></i></span><span class="v">11,555</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 3. Table counts ============ -->
+        <section class="slide s-sample" aria-label="Table counts">
+          <h2 class="rv">Current table counts</h2>
+          <p class="meta rv d1">Built for <b>1,817</b> of 5,452 projects</p>
+
+          <table class="grid rv d2">
+            <thead>
+              <tr><th>Table</th><th>One row per</th><th>Rows</th><th>Columns</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>projects</td><td>grant</td><td>1,817</td><td>14</td></tr>
+              <tr><td>organisations</td><td>organisation on a grant</td><td>11,271</td><td>7</td></tr>
+              <tr><td>outputs</td><td>project and output</td><td>111,265</td><td>17</td></tr>
+              <tr><td>project_metrics</td><td>grant</td><td>1,817</td><td>23</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ============ 4. Collection and cleaning ============ -->
+        <section class="slide s-pull" aria-label="Collection and cleaning">
+          <h2 class="rv">How we collect and clean it</h2>
+          <p class="meta rv d1">Python and fixed rules. <b>No LLM</b> collects, labels or cleans data.</p>
+
+          <div class="track pipe five">
+            <div class="meeting rv d2">
+              <div class="pt"></div>
+              <p class="when">collect</p>
+              <h3>By grant number</h3>
+              <p class="body">CORDIS zips; OpenAIRE, Zenodo, OpenAlex APIs</p>
+            </div>
+            <div class="meeting rv d3">
+              <div class="pt"></div>
+              <p class="when">normalise</p>
+              <h3>Clean the ids</h3>
+              <p class="body">Normalise DOIs; drop grant and funder DOIs</p>
+            </div>
+            <div class="meeting rv d3">
+              <div class="pt"></div>
+              <p class="when">merge</p>
+              <h3>One row per output</h3>
+              <p class="body">Merge on <b>project and DOI</b>; keep sources</p>
+            </div>
+            <div class="meeting rv d4">
+              <div class="pt"></div>
+              <p class="when">label</p>
+              <h3>Type and timing</h3>
+              <p class="body">Output type; before, during or after</p>
+            </div>
+            <div class="meeting rv d5">
+              <div class="pt"></div>
+              <p class="when">count</p>
+              <h3>Self-citations</h3>
+              <p class="body">By author id or name. <b>Not yet run</b> on this data</p>
+            </div>
+          </div>
+
+          <p class="foot rv d5">IT filter check on 30 projects (by Claude): <b>17 IT, 10 not IT, 3 borderline</b></p>
+        </section>
+
+        <!-- ============ 5. Limitations ============ -->
+        <section class="slide s-sample" aria-label="Known limitations">
+          <h2 class="rv">What limits the data today</h2>
+          <table class="grid rv d2">
+            <thead>
+              <tr><th>Problem</th><th>How often</th><th>Found by</th><th>Fixed?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Outputs without a DOI are not merged</td><td>22% (40,125 of 180,861)</td><td>Table counts</td><td>No</td></tr>
+              <tr><td>A few projects dominate output counts</td><td>INSIGHTS has 12% of OpenAIRE records (9,298)</td><td>Per-project counts</td><td>No</td></tr>
+              <tr><td>DOIs with text after a comma</td><td>6 of 62,958</td><td>OpenAlex crash</td><td>Skipped</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ============ 6. Use and next steps ============ -->
+        <section class="slide s-next" aria-label="Use and next steps">
+          <h2 class="rv">Does the ranking change?</h2>
+          <p class="meta rv d1">CORDIS publications vs <b>non-self citations per €1M</b></p>
+
+          <div class="road">
+            <span class="solid"></span>
+            <div class="stop now rv d1">
+              <div class="pin"></div>
+              <p class="when">Today</p>
+              <h3>Tables built</h3>
+              <p class="what">1,817 projects</p>
+            </div>
+            <div class="stop rv d2">
+              <div class="pin"></div>
+              <p class="when">Next</p>
+              <h3>Self-citations</h3>
+              <p class="what">Count and rebuild</p>
+            </div>
+            <div class="stop rv d3">
+              <div class="pin"></div>
+              <p class="when">Then</p>
+              <h3>All 5,452 projects</h3>
+              <p class="what">Merge <b>three runs</b></p>
+            </div>
+            <div class="stop goal rv d4">
+              <div class="pin"></div>
+              <p class="when">Result</p>
+              <h3>Two rankings</h3>
+              <p class="what">Spearman or Kendall, top-10 change</p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="chrome-bottom">
+          <div class="wordmark">
+            <svg aria-hidden="true"><use href="#logo" /></svg>EU Research Impact
+          </div>
+          <span class="counter" id="counter"></span>
+        </footer>
+        <div class="progress"><i id="bar"></i></div>
+      </div>
+    </main>
+
+    <div class="controls" aria-label="Presentation controls">
+      <button id="prev" type="button" aria-label="Previous slide">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button id="next" type="button" aria-label="Next slide">
+        <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+      <button id="fs" type="button" aria-label="Toggle fullscreen">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+      </button>
+    </div>
+    <div class="hint">
+      <kbd>←</kbd> <kbd>→</kbd> or <kbd>Space</kbd> to navigate · <kbd>F</kbd> fullscreen
+    </div>
+
+    <script src="deck.js"></script>
+  </body>
+</html>

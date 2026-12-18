@@ -27,4 +27,4 @@ src/eu_impact/build/       table build and coverage note
 data/processed/            projects, organisations, outputs, project_metrics
 ```
 
-`config/pilot.yaml` sets the validation sample (currently 30 projects, seed 42). The intended dataset is the wider set of EU-funded research projects that ended in 2018–2022. Its final size is not fixed.
+`config/pilot.yaml` sets the validation sample (currently 30 projects, seed 42). The dataset contains only IT projects that ended in 2018–2022 (5,452 in the December 2026 run). To collect them, use the [distributed IT run](distributed-it-scraping.md); the commands above build the all-field validation sample.
