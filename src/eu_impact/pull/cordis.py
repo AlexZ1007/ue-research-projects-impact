@@ -47,8 +47,8 @@ def main() -> None:
     projects = projects.dropna(subset=["project_id"])
     projects["start_date"] = pd.to_datetime(projects["startDate"], errors="coerce")
     projects["end_date"] = pd.to_datetime(projects["endDate"], errors="coerce")
-    projects["ec_contribution"] = pd.to_numeric(projects["ecMaxContribution"], errors="coerce")
-    projects["total_cost"] = pd.to_numeric(projects["totalCost"], errors="coerce")
+    projects["ec_contribution"] = _amount(projects["ecMaxContribution"])
+    projects["total_cost"] = _amount(projects["totalCost"])
 
     fields = _fields_by_project(vocabulary)
     projects = projects.rename(columns={"topics": "topic_codes"})
@@ -151,6 +151,11 @@ def _note_reports_have_no_text(zip_path: Path) -> None:
             header = handle.readline().decode("utf-8-sig", errors="replace")
     if "summary" not in header.lower() and "finalresult" not in header.lower():
         log.info("CORDIS report CSV has no summary text; results_summary will be empty")
+
+
+def _amount(values: pd.Series) -> pd.Series:
+    """Read CORDIS euro amounts, which use a decimal comma."""
+    return pd.to_numeric(values.str.replace(",", ".", regex=False), errors="coerce")
 
 
 def _fields_by_project(vocabulary: pd.DataFrame) -> pd.DataFrame:
