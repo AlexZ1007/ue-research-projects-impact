@@ -249,6 +249,37 @@ code { font-family:
 .slope .lbl.l text { text-anchor: end; }
 
 /* ===================================================================
+   Charts
+   =================================================================== */
+.s-chart h2 { max-width: none; font-size: 72px; }
+.s-chart .cols { margin-top: 44px; display: grid; grid-template-columns: 400px 1140px; gap: 100px; }
+.s-chart .lead { margin-top: 48px; }
+.s-chart .lead b { color: var(--ink); }
+.s-chart .small { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--rule); font-size: 23px; line-height: 1.45; color: var(--graphite); }
+.plot figcaption { font-size: 23px; font-weight: 600; color: var(--graphite); }
+.plot svg { display: block; width: 1140px; margin-top: 18px; overflow: visible; }
+.plot .key { display: flex; gap: 36px; margin-top: 12px; font-size: 22px; color: var(--graphite); }
+.plot .key span { display: inline-flex; align-items: center; gap: 12px; }
+.plot .key span::before { content: ""; width: 22px; height: 22px; border-radius: 3px; background: var(--planned); }
+.plot .key .during::before, .plot .key .ink::before { background: var(--ink); }
+.plot .key .after::before, .plot .key .red::before { background: var(--pencil); }
+.plot .key .dot::before { width: 16px; height: 16px; border-radius: 50%; }
+.plot text { font-family: var(--sans); font-size: 22px; fill: var(--graphite); font-variant-numeric: tabular-nums; }
+.plot .m { text-anchor: middle; }
+.plot .e { text-anchor: end; }
+.plot .lb, .plot .yr { font-weight: 600; fill: var(--ink); }
+.plot .yr { font-size: 27px; }
+.plot text.in { font-size: 26px; font-weight: 600; fill: var(--sheet); }
+.plot .gl { stroke: var(--rule); }
+.plot .ax { stroke: var(--graphite); }
+.plot rect.before { fill: var(--planned); }
+.plot rect.during, .plot .ink circle, .plot .nm { fill: var(--ink); }
+.plot rect.after, .plot .hi circle { fill: var(--pencil); }
+.plot .all circle { fill: var(--graphite); fill-opacity: .28; }
+.plot .hi circle, .plot .ink circle, .plot .nm { stroke: var(--sheet); stroke-width: 2; }
+.plot .hi polyline { fill: none; stroke: var(--pencil); stroke-width: 3; }
+
+/* ===================================================================
    What's next
    =================================================================== */
 .road { margin-top: 120px; position: relative; display: grid; grid-template-columns: 1fr 1.2fr 1.4fr 1fr; }
